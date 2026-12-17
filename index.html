@@ -45,7 +45,7 @@ thai:{name:'พยัญชนะและสระไทย',chars:Array.from('
 upper:{name:'อักษรภาษาอังกฤษตัวพิมพ์ใหญ่',chars:Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ')},
 lower:{name:'อักษรภาษาอังกฤษตัวพิมพ์เล็ก',chars:Array.from('abcdefghijklmnopqrstuvwxyz')},
 number:{name:'ตัวเลข',chars:Array.from('0123456789')},
-symbol:{name:'อักขระพิเศษ',chars:Array.from(".,!?;:\'\"-–_()[]{}@#$%&*+=/\\\\<>|~`^") }
+symbol:{name:'อักขระพิเศษ',chars:Array.from(".,!?;:'\"-–_()[]{}@#$%&*+=/\<>|~^") }
 };
 const all=[...new Set(Object.values(sets).flatMap(s=>s.chars))];
 let data={};let activeSet='thai',current='ก',showGuides=true,strokes=[],redoStack=[],drawing=false,activeStroke=null;
