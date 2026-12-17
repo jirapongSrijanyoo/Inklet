@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111019">
+<title>Inklet — Handwriting Font Maker</title>
+<style>
+:root{color-scheme:dark;--bg:#111019;--panel:#1b1925;--panel2:#242130;--line:#373346;--muted:#aaa5b8;--text:#f7f4ff;--accent:#d6a3ff;--accent2:#a879db;--ok:#7cdbb0;--warn:#ffc77d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#30233e 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Noto Sans Thai",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--panel2);border-radius:11px;padding:10px 14px}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#21162b;border-color:var(--accent);font-weight:700}button:disabled{opacity:.35;cursor:not-allowed}
+header{height:70px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);position:sticky;top:0;background:#111019eF;backdrop-filter:blur(16px);z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#e4c2ff,#a879db);color:#271a35;display:grid;place-items:center;font-size:21px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:1.4px}
+.header-actions{display:flex;gap:9px}.wrap{max-width:1440px;margin:auto;padding:30px clamp(14px,3vw,42px) 70px}.intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:800}.intro h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:7px 0}.intro p{margin:0;color:var(--muted);max-width:650px}.progressbox{min-width:190px}.progressline{height:7px;border-radius:8px;background:#373346;margin:9px 0 5px;overflow:hidden}.progressline span{display:block;height:100%;background:linear-gradient(90deg,#a879db,#e3bcff);width:0%;transition:width .2s}.progressmeta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.layout{display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:linear-gradient(160deg,#211e2b,#191722);border:1px solid var(--line);border-radius:18px;overflow:hidden}.panelhead{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panelhead h2{font-size:15px;margin:0}.panelbody{padding:17px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{font-size:12px;padding:8px 10px}.tab.active{background:#4a355e;border-color:#8c65b2;color:#f4e8ff}
+.glyphgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:14px}.glyph{aspect-ratio:1;border-radius:10px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:#211e2b;border:1px solid #393447;font-size:23px}.glyph.done{border-color:#5b987e;background:#1d302b}.glyph.selected{outline:2px solid var(--accent);outline-offset:1px}.glyph small{font-size:9px;color:var(--muted);position:absolute;bottom:2px;right:5px}.glyph.done small{color:var(--ok)}
+.listfooter{display:flex;justify-content:space-between;align-items:center;margin-top:13px;color:var(--muted);font-size:12px}.legend{display:flex;gap:12px;margin-top:12px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:5px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.75fr);gap:16px}.drawpanel{min-width:0}.canvaswrap{padding:18px}.drawtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.charbig{font-size:36px;font-weight:700;color:var(--accent);line-height:1}.charinfo{color:var(--muted);font-size:12px}.canvasbox{position:relative;background:#fbf9ff;border-radius:13px;overflow:hidden;touch-action:none;box-shadow:inset 0 0 0 1px #ddd5e8}.canvasbox canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;touch-action:none;cursor:crosshair}.canvas-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.canvas-tools button{font-size:12px;padding:8px 11px}.range{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin-top:12px}.range input{flex:1;accent-color:var(--accent)}
+.navrow{display:flex;justify-content:space-between;gap:8px;margin-top:16px}.sidepanel .panelbody{display:grid;gap:14px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field textarea{width:100%;background:#13111b;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);outline:none}.field textarea{min-height:100px;resize:vertical}.preview{min-height:160px;border:1px dashed #554a65;border-radius:12px;padding:14px;background:#15131e;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;font-size:30px;line-height:1.65}
+.note{color:var(--muted);font-size:11px}.status{font-size:12px;color:var(--ok);min-height:18px}.exportbox{display:grid;gap:9px}.exportbox button{width:100%}.warning{padding:11px 12px;border:1px solid #775a37;background:#332719;border-radius:10px;color:#f5d2a1;font-size:11px;line-height:1.6}
+.modalback{position:fixed;inset:0;background:#08070dbb;display:none;place-items:center;padding:18px;z-index:10}.modal{max-width:520px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.modal h2{margin:0 0 10px}.modal p{color:var(--muted);font-size:13px}.modal .field{margin:14px 0}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.glyphgrid{grid-template-columns:repeat(10,minmax(0,1fr))}.workspace{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){header{height:60px}.header-actions button:first-child{display:none}.wrap{padding-top:20px}.intro{display:block}.progressbox{margin-top:18px}.glyphgrid{grid-template-columns:repeat(7,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.sidepanel{order:2}.canvaswrap{padding:12px}.panelbody{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✎</div><div>INKLET<small>HANDWRITING FONT MAKER</small></div></div><div class="header-actions"><button id="helpBtn">วิธีใช้งาน</button><button class="primary" id="exportTop">ส่งออกฟอนต์ ↗</button></div></header>
+<main class="wrap">
+<section class="intro"><div><div class="eyebrow">YOUR HANDWRITING, YOUR TYPEFACE</div><h1>สร้างฟอนต์ที่เป็นลายมือของคุณ</h1><p>วาดตัวอักษรทีละตัว แล้วเปลี่ยนลายมือของคุณให้กลายเป็นไฟล์ฟอนต์ที่ติดตั้งบน iPad ได้</p></div><div class="progressbox"><div class="progressmeta"><span>ความคืบหน้าการวาด</span><strong id="progressText">0 / 0</strong></div><div class="progressline"><span id="progressBar"></span></div><div class="progressmeta"><span id="progressPct">0% เสร็จแล้ว</span><span>บันทึกในอุปกรณ์นี้</span></div></div></section>
+<div class="layout">
+<aside class="panel"><div class="panelhead"><h2>ชุดตัวอักษร</h2><span class="note" id="setCount"></span></div><div class="panelbody"><div class="tabs" id="tabs"><button class="tab active" data-set="thai">ไทย</button><button class="tab" data-set="upper">A–Z</button><button class="tab" data-set="lower">a–z</button><button class="tab" data-set="number">0–9</button><button class="tab" data-set="symbol">สัญลักษณ์</button></div><div class="glyphgrid" id="glyphGrid"></div><div class="listfooter"><span id="listCount">0 ตัวที่วาดแล้ว</span><button id="clearSet">ล้างชุดนี้</button></div><div class="legend"><span><i class="dot"></i>วาดแล้ว</span><span>กรอบม่วง = กำลังเลือก</span></div></div></aside>
+<section class="panel drawpanel"><div class="panelhead"><h2>พื้นที่วาดตัวอักษร</h2><span class="note">รองรับ Apple Pencil / สัมผัส</span></div><div class="canvaswrap"><div class="drawtop"><div style="display:flex;align-items:center;gap:12px"><div class="charbig" id="currentChar">ก</div><div><strong id="charName">พยัญชนะไทย</strong><div class="charinfo" id="charIndex">ตัวที่ 1</div></div></div><span class="note" id="glyphState">ยังไม่ได้วาด</span></div><div class="canvasbox"><canvas id="pad" width="800" height="400"></canvas></div><div class="canvas-tools"><button id="undo">↶ ย้อนกลับ</button><button id="redo">↷ ทำซ้ำ</button><button id="clear">ล้างกระดาษ</button><span style="flex:1"></span><button id="guideToggle">ซ่อนเส้นไกด์</button></div><div class="range"><span>ความหนาเส้น</span><input id="brush" type="range" min="2" max="24" value="8"><strong id="brushVal">8</strong></div><div class="navrow"><button id="prev">← ก่อนหน้า</button><button class="primary" id="saveNext">บันทึกตัวนี้และถัดไป →</button></div><p class="note">เคล็ดลับ: วาดให้อยู่ในพื้นที่ไกด์ เว้นระยะจากขอบ และใช้เส้นเดียวหรือหลายเส้นก็ได้</p></div></section>
+<div class="workspace" style="grid-column:1/-1">
+<section class="panel sidepanel"><div class="panelhead"><h2>ทดลองพิมพ์</h2><span class="note">ตัวอย่างจากตัวที่วาดแล้ว</span></div><div class="panelbody"><div class="field"><label for="sampleText">ข้อความตัวอย่าง</label><textarea id="sampleText">สวัสดีครับ
+Hello World!
+0123456789</textarea></div><div class="preview" id="preview">สวัสดีครับ<br>Hello World!<br>0123456789</div><div class="note">ตัวอย่างนี้แสดงจากข้อมูลลายเส้นที่บันทึกไว้ โดยตัวที่ยังไม่ได้วาดจะแสดงเป็นตัวอักษรปกติ</div></div></section>
+<section class="panel sidepanel"><div class="panelhead"><h2>ส่งออกฟอนต์</h2><span class="note">TrueType · .TTF</span></div><div class="panelbody"><div class="field"><label for="fontName">ชื่อฟอนต์</label><input id="fontName" value="MyHandwriting" maxlength="40"></div><div class="field"><label for="fontAuthor">ชื่อผู้สร้าง (ไม่บังคับ)</label><input id="fontAuthor" placeholder="Your name" maxlength="40"></div><div class="exportbox"><button class="primary" id="exportBtn">สร้างไฟล์ฟอนต์ .TTF</button><button id="backupBtn">สำรองข้อมูลลายมือ (.JSON)</button><button id="restoreBtn">นำเข้าข้อมูลสำรอง</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div><div class="status" id="status"></div><div class="warning">หมายเหตุภาษาไทย: เวอร์ชันทดลองนี้สร้าง Glyph แยกตาม Unicode และจัดการตำแหน่งวรรณยุกต์แบบพื้นฐาน ยังไม่ใช่ระบบ OpenType shaping เต็มรูปแบบ จึงควรทดสอบกับแอปที่ต้องการใช้ก่อนนำไปใช้งานจริง</div></div></section>
+</div></div></main>
+<div class="modalback" id="helpModal"><div class="modal"><h2>เริ่มสร้างฟอนต์ของคุณ</h2><p>1. เลือกชุดตัวอักษรทางซ้าย แล้วแตะตัวอักษรที่ต้องการวาด</p><p>2. ใช้ Apple Pencil หรือนิ้ววาดลงบนกระดาษสีขาว ตัวอักษรจะถูกเก็บเป็นเส้นเวกเตอร์</p><p>3. กด “บันทึกตัวนี้และถัดไป” เพื่อไปยังตัวต่อไป ความคืบหน้าจะบันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้</p><p>4. เมื่อพร้อม กดสร้างไฟล์ TTF แล้วเปิดไฟล์บน iPad เพื่อติดตั้งผ่านแอปจัดการฟอนต์ที่รองรับ จากนั้นตรวจสอบใน Settings → General → Fonts</p><div class="warning">ฟอนต์ที่สร้างเป็นเวอร์ชันพื้นฐาน โดยเฉพาะภาษาไทยที่มีสระ/วรรณยุกต์ซ้อน ต้องทดสอบจริงกับแอปปลายทาง และอาจต้องปรับปรุงระบบจัดตำแหน่งเพิ่มเติม</div><div class="modalactions"><button class="primary" id="closeHelp">เข้าใจแล้ว</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+<script>
+(() => {
+const sets={
+thai:{name:'พยัญชนะและสระไทย',chars:Array.from('กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮะาำิีึืุูเแโใไๅๆ็่้๊๋์ํ๎ฯ฿')},
+upper:{name:'อักษรภาษาอังกฤษตัวพิมพ์ใหญ่',chars:Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ')},
+lower:{name:'อักษรภาษาอังกฤษตัวพิมพ์เล็ก',chars:Array.from('abcdefghijklmnopqrstuvwxyz')},
+number:{name:'ตัวเลข',chars:Array.from('0123456789')},
+symbol:{name:'อักขระพิเศษ',chars:Array.from('.,!?;:'"-–_()[]{}@#$%&*+=/\\<>|~`^') }
+};
+const all=[...new Set(Object.values(sets).flatMap(s=>s.chars))];
+let data={};let activeSet='thai',current='ก',showGuides=true,strokes=[],redoStack=[],drawing=false,activeStroke=null;
+const $=id=>document.getElementById(id),pad=$('pad'),ctx=pad.getContext('2d');
+try{data=JSON.parse(localStorage.getItem('inklet-data')||'{}')}catch(e){data={}}
+function persist(){try{localStorage.setItem('inklet-data',JSON.stringify(data))}catch(e){$('status').textContent='พื้นที่จัดเก็บเต็ม กรุณาสำรองข้อมูล'}} 
+function doneCount(){return all.filter(c=>data[c]?.length).length}
+function updateProgress(){let n=doneCount();$('progressText').textContent=`${n} / ${all.length}`;$('progressBar').style.width=(n/all.length*100)+'%';$('progressPct').textContent=Math.round(n/all.length*100)+'% เสร็จแล้ว'}
+function drawGrid(){let chars=sets[activeSet].chars; $('glyphGrid').innerHTML='';chars.forEach((c,i)=>{let b=document.createElement('button');b.className='glyph'+(data[c]?.length?' done':'')+(c===current?' selected':'');b.innerHTML=`<span>${escapeHtml(c)}</span><small>${data[c]?.length?'✓':i+1}</small>`;b.onclick=()=>selectChar(c);$('glyphGrid').appendChild(b)});$('setCount').textContent=chars.length+' ตัว';$('listCount').textContent=chars.filter(c=>data[c]?.length).length+' ตัวที่วาดแล้ว';updateProgress()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function selectChar(c){current=c;strokes=clone(data[c]||[]);redoStack=[];drawPad();updateCurrent();drawGrid()}
+function updateCurrent(){let list=sets[activeSet].chars;let idx=list.indexOf(current);$('currentChar').textContent=current;$('charName').textContent=sets[activeSet].name;$('charIndex').textContent=`ตัวที่ ${idx+1} จาก ${list.length}`;$('glyphState').textContent=strokes.length?'มีลายเส้นแล้ว':'ยังไม่ได้วาด'}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function drawPad(){ctx.clearRect(0,0,pad.width,pad.height);ctx.fillStyle='#fbf9ff';ctx.fillRect(0,0,pad.width,pad.height);if(showGuides){ctx.strokeStyle='#d9d0e5';ctx.lineWidth=1;ctx.setLineDash([7,7]);[80,200,320].forEach(y=>{ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(800,y);ctx.stroke()});ctx.setLineDash([]);ctx.strokeStyle='#c8b6da';ctx.beginPath();ctx.moveTo(400,0);ctx.lineTo(400,400);ctx.stroke();ctx.fillStyle='#b5a8c3';ctx.font='14px sans-serif';ctx.fillText('เส้นฐาน',12,316)}
+ctx.lineCap='round';ctx.lineJoin='round';[...strokes,...(activeStroke?[activeStroke]:[])].forEach(s=>{if(!s.points.length)return;ctx.strokeStyle='#21162b';ctx.lineWidth=s.width;ctx.beginPath();ctx.moveTo(s.points[0].x,s.points[0].y);for(let i=1;i<s.points.length;i++){let p=s.points[i];ctx.lineTo(p.x,p.y)}ctx.stroke()})}
+function pos(e){let r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height}}
+pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);drawing=true;activeStroke={width:+$('brush').value,points:[pos(e)]};drawPad()});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();activeStroke.points.push(pos(e));drawPad()});
+function endStroke(){if(!drawing)return;drawing=false;if(activeStroke?.points.length){strokes.push(activeStroke);redoStack=[]}activeStroke=null;drawPad();updateCurrent()}
+pad.addEventListener('pointerup',endStroke);pad.addEventListener('pointercancel',endStroke);
+$('brush').oninput=e=>$('brushVal').textContent=e.target.value;
+$('undo').onclick=()=>{if(strokes.length){redoStack.push(strokes.pop());drawPad();updateCurrent()}};
+$('redo').onclick=()=>{if(redoStack.length){strokes.push(redoStack.pop());drawPad();updateCurrent()}};
+$('clear').onclick=()=>{if(strokes.length&&!confirm('ล้างลายเส้นของตัวนี้?'))return;strokes=[];redoStack=[];drawPad();updateCurrent()};
+$('guideToggle').onclick=()=>{showGuides=!showGuides;$('guideToggle').textContent=showGuides?'ซ่อนเส้นไกด์':'แสดงเส้นไกด์';drawPad()};
+$('saveNext').onclick=()=>{data[current]=clone(strokes);persist();let list=sets[activeSet].chars;let i=list.indexOf(current);if(i<list.length-1)selectChar(list[i+1]);else{drawGrid();$('status').textContent='บันทึกตัวอักษรเรียบร้อยแล้ว'}};
+$('prev').onclick=()=>{let l=sets[activeSet].chars,i=l.indexOf(current);if(i>0)selectChar(l[i-1])};
+$('tabs').onclick=e=>{let b=e.target.closest('[data-set]');if(!b)return;activeSet=b.dataset.set;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));selectChar(sets[activeSet].chars[0])};
+$('clearSet').onclick=()=>{if(!confirm('ลบลายมือทั้งหมดในชุดนี้?'))return;sets[activeSet].chars.forEach(c=>delete data[c]);persist();selectChar(sets[activeSet].chars[0])};
+$('sampleText').oninput=e=>{let text=e.target.value;$('preview').textContent=text};
+function pathFor(stroke){let p=new opentype.Path();let pts=stroke.points; if(!pts.length)return p;let scale=1.35,base=310;p.moveTo(pts[0].x*scale, (base-pts[0].y)*scale);for(let i=1;i<pts.length;i++){let q=pts[i];p.lineTo(q.x*scale,(base-q.y)*scale)}return p}
+function combining(cp){return (cp>=0x0E31&&cp<=0x0E3A)||(cp>=0x0E47&&cp<=0x0E4E)}
+function buildFont(){if(!window.opentype){throw new Error('โหลดตัวสร้างฟอนต์ไม่สำเร็จ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วรีเฟรชหน้าเว็บ')}
+let glyphs=[new opentype.Glyph({name:'.notdef',unicode:0,advanceWidth:600,path:new opentype.Path()})];
+glyphs.push(new opentype.Glyph({name:'space',unicode:32,advanceWidth:330,path:new opentype.Path()}));
+for(const c of all){let cp=c.codePointAt(0),st=data[c]||[],path=new opentype.Path();st.forEach(s=>{let p=pathFor(s);path.commands.push(...p.commands)});let isMark=combining(cp);glyphs.push(new opentype.Glyph({name:'uni'+cp.toString(16).toUpperCase(),unicode:cp,advanceWidth:isMark?0:650,leftSideBearing:isMark?0:20,path}));}
+let family=($('fontName').value.trim()||'MyHandwriting').replace(/[^a-zA-Z0-9 _-]/g,'').slice(0,40)||'MyHandwriting';let author=$('fontAuthor').value.trim()||'Inklet User';
+return new opentype.Font({familyName:family,styleName:'Regular',fullName:family+' Regular',postScriptName:family.replace(/\s/g,'')+'-Regular',designer:author,unitsPerEm:1000,ascender:800,descender:-200,glyphs});
+}
+function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+async function exportFont(){try{$('status').textContent='กำลังสร้างไฟล์…';let font=buildFont();let arr=font.toArrayBuffer();let safe=($('fontName').value.trim()||'MyHandwriting').replace(/[^a-zA-Z0-9_-]/g,'_');download(new Blob([arr],{type:'font/ttf'}),safe+'.ttf');$('status').textContent='สร้างไฟล์เรียบร้อยแล้ว — ตรวจสอบการจัดวางภาษาไทยก่อนใช้งาน';}catch(e){$('status').textContent=e.message;}}
+$('exportBtn').onclick=exportFont;$('exportTop').onclick=exportFont;
+$('backupBtn').onclick=()=>download(new Blob([JSON.stringify({version:1,data,sets},null,2)],{type:'application/json'}),'inklet-handwriting-backup.json');
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let j=JSON.parse(await f.text());if(!j.data||typeof j.data!=='object')throw Error('รูปแบบไฟล์ไม่ถูกต้อง');data=j.data;persist();selectChar(current);$('status').textContent='นำเข้าข้อมูลสำเร็จ'}catch(err){$('status').textContent='นำเข้าไม่สำเร็จ: '+err.message}e.target.value=''};
+function modal(show){$('helpModal').style.display=show?'grid':'none'}$('helpBtn').onclick=()=>modal(true);$('closeHelp').onclick=()=>modal(false);$('helpModal').onclick=e=>{if(e.target===$('helpModal'))modal(false)};
+drawPad();selectChar('ก');drawGrid();
+})();
+</script>
+</body></html>
